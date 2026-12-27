@@ -1,0 +1,20 @@
+name: Deliver approved trial packages
+on:
+  push:
+    branches: [delivery-0.2.3]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat setup.part{aa,ab} > InvoiceProof-0.2.3-Setup.exe
+          sha256sum -c SHA256SUMS
+          gh release create installer-v0.2.3 --target main --prerelease --title "InvoiceProof 0.2.3 آزمایشی" --notes "نصب کامل برای مهاجرت به دریافت فایل‌های تغییرکرده، ویندوز x64. فاقد گواهی Authenticode. SHA256: d53522a419a8533a1fa718a3a09b86e9d9b8ff83ce0e542f500ff8a56eaa1a2a" InvoiceProof-0.2.3-Setup.exe
