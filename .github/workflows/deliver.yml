@@ -1,7 +1,7 @@
 name: Deliver approved trial packages
 on:
   push:
-    branches: [delivery-0.2.0]
+    branches: [delivery-0.2.1]
 permissions:
   contents: write
 jobs:
@@ -17,4 +17,4 @@ jobs:
           set -euo pipefail
           cat setup.part{aa,ab,ac} > Setup.exe
           sha256sum -c SHA256SUMS
-          gh release create trial-v0.2.0 --target main --prerelease --title 'InvoiceProof 0.2.0 آزمایشی' --notes 'از داخل نسخهٔ 0.1.3 به‌روزرسانی را اجرا کنید. نیازی به نصب دستی نیست. این نسخه برای آزمون خواندن کادر و اشکال در کارل ۲۰۲۴ با سند تمرینی است و قابلیت صدور فاکتور ندارد. فهرست فایل‌ها امضا شده است. نصب‌کننده گواهی Authenticode ندارد.' Setup.exe InvoiceProof.exe label.txt manifest.json manifest.sig
+          gh release create trial-v0.2.1 --target main --prerelease --title 'InvoiceProof 0.2.1 آزمایشی' --notes 'از داخل نسخهٔ 0.2.0 به‌روزرسانی را اجرا کنید. نیازی به نصب دستی نیست. این نسخه برای آزمون خواندن کادر و اشکال در کارل ۲۰۲۴ با سند تمرینی است و قابلیت صدور فاکتور ندارد. فهرست فایل‌ها امضا شده است. نصب‌کننده گواهی Authenticode ندارد.' Setup.exe InvoiceProof.exe label.txt manifest.json manifest.sig
